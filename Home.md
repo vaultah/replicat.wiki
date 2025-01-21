@@ -46,8 +46,8 @@ confirmation-of-file attacks, chunks are encrypted using a combination of their 
 and a separate secret. The chunk name is derived from its hash digest and the third secret.
 
 Owners of shared keys can encrypt and decrypt chunks and verify whether a specific chunk of data
-exists in the repository. This is possible because the secrets used for content-defined chunking
-(CDC), encryption/decryption, and name generation are shared.
+exists in the repository. This is possible because the secrets used for CDC, encryption/decryption,
+and name generation are shared.
 
 ### Unencrypted repositories
 
