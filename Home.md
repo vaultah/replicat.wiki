@@ -1,6 +1,6 @@
 # replicat
 
-## Encryption
+## Cryptography
 
 Replicat supports both **encrypted** (the default) and **unencrypted** repositories.
 
@@ -53,3 +53,31 @@ and name generation are shared.
 
 In unencrypted repositories, chunks, snapshots, and all other data are stored in plaintext.
 The storage names for chunks and snapshots are simply the hash digests of their contents.
+
+
+### Settings
+
+Encryption, hash, and CDC algorithms, as well as their parameters, are configured at the repository level and apply to all users of the repository. By default, Replicat uses the following cryptographic primitives and settings:
+
+ - **AES256-GCM** for encryption
+ - **Scrypt** (only for password-protected keys) with `n` = 2 ^ 20, `r` = 8, `p` = 1 as the slow KDF
+ - **BLAKE2b** for hashing, fast KDF, and HMAC
+ - **GCLMULChunker** for CDC, producing chunks between 128K and 5.12M in size with default parameters
+
+For password-protected keys, KDF and params can vary from key to key.
+
+Replicat's default parameters and selection of cryptographic primitives should work well for
+most users but they do allow for some customisation if you know what you are doing.
+
+Supported primitives and their parameters:
+
+|         Name         |    Use    |  Parameters (with defaults)  |     Description    | Notes |
+|----------------------|-----------|------------------------------|--------------------|-------|
+| `aes_gcm`            | AEAD      | `key_bits` (256 [bits]), `nonce_bits` (96 [bits]) | AES in GCM mode | Supports 128, 192, and 256 bit keys |
+| `chacha20_poly1305`  | AEAD      |                              | ChaCha20&#8209;Poly1305 ||
+| `scrypt`             | Key derivation | `n` (2 ^ 20), `r` (8), `p` (1) | Scrypt KDF | Preferred for low-entropy inputs |
+| `blake2b`            | Hash, HMAC, key derivation | `length` (64 [bytes])        | BLAKE2b | BLAKE2b-based "KDF" should only be used for high-entropy inputs |
+| `sha2`               | Hash      | `bits` (512 [bits])          | SHA2 | Supported digest sizes are 224, 256, 384, and 512 bits  |
+| `sha3`               | Hash      | `bits` (512 [bits])          | SHA3 | Supported digest sizes are 224, 256, 384, and 512 bits  |
+| `gclmulchunker`      | CDC       | `min_length` (128K [bytes]), `max_length` (5.12M [bytes]) | Content-defined chunking algorithm based on carry-less multiplication (CLMUL) |
+
