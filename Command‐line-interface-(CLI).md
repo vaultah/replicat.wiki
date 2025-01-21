@@ -2,6 +2,35 @@
 
 ## `init`
 
+This command accepts custom settings for the new repository config and key.
+Refer to [_Settings_](https://github.com/vaultah/replicat/wiki#settings) for more information.
+
+Settings like
+
+```
+├── hashing
+│   ├── name: blake2b
+│   └── length: 64
+└── encryption
+    ├── cipher
+    │   ├── name: aes_gcm
+    │   ├── key_bits: 256
+    │   └── nonce_bits: 96
+```
+
+can be provided via CLI as
+
+```
+--hashing.name blake2b \
+--hashing.length 64 \
+--encryption.cipher.name aes_gcm \
+--encryption.cipher.key_bits 256 \
+--encryption.cipher.nonce_bits 96
+```
+
+Dashes in setting names are converted to underscores
+(`--encryption.cipher.nonce-bits` is equivalent to `--encryption.cipher.nonce_bits`)
+
 ```bash
 # Unencrypted repository 'some:repository'. The --encryption none flag disables encryption
 $ replicat init -r some:repository --encryption none
@@ -30,11 +59,6 @@ $ replicat init -r some:repository \
     -p '...' \
     --chunking.min-length 128_000 \
     --chunking.max-length 2_048_000
-# Equivalent (dashes in argument names are converted to underscores)
-$ replicat init -r some:repository \
-    -p '...' \
-    --chunking.min_length 128_000 \
-    --chunking.max_length 2_048_000
 ```
 
 The main takeaway here is that you can disable encryption simply by setting `--encryption none`.
@@ -131,6 +155,44 @@ $ replicat restore -r some:repository \
 
 ## `add-key`
 
+This command accepts custom settings for new [independent keys](https://github.com/vaultah/replicat/wiki#keys).
+Refer to [_Settings_](https://github.com/vaultah/replicat/wiki#settings) for more information.
+
+Settings like
+
+```
+└── encryption
+    ├── kdf
+    │   ├── name: scrypt
+    │   ├── n: 524288
+    │   ├── r: 8
+    │   ├── p: 1
+    │   └── length: 32
+    ├── shared_kdf
+    │   ├── name: blake2b
+    │   └── length: 32
+    └── mac
+        ├── name: blake2b
+        └── length: 64
+```
+
+can be provided via CLI as
+
+```
+--encryption.kdf.name scrypt \
+--encryption.kdf.n 524288 \
+--encryption.kdf.r 8 \
+--encryption.kdf.p 1 \
+--encryption.kdf.length 32 \
+--encryption.shared_kdf.name blake2b \
+--encryption.shared_kdf.length 32 \
+--encryption.mac.name blake2b \
+--encryption.mac.length 64
+```
+
+Dashes in setting names are converted to underscores
+(`--encryption.cipher.nonce-bits` is equivalent to `--encryption.cipher.nonce_bits`)
+
 ```bash
 # Creates an independent key, which will be printed to stdout
 $ replicat add-key -N path/to/file/with/new/password
@@ -155,10 +217,6 @@ $ replicat add-key -r some:repository \
     --encryption.kdf.n 4_194_304 \
     --clone
 ```
-
-This shows a way to customize the KDF parameters for the key, arguably making the data stored
-in your key better protected (to the point of probable overkill with values like this).
-Use the [_Custom settings_ section](#custom-settings) as reference.
 
 ## `delete`
 
