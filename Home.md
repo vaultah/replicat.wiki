@@ -40,12 +40,14 @@ Snapshot name is simply the hash digest of the encrypted snapshot file.
 
 #### Chunks
 
-Chunks are encrypted using a combination of the hash digest of their contents and a secret.
-This reduces the risk of successful confirmation-of-file attacks. For the same reason, chunk
-name is derived from its hash digest and a different secret.
+When creating a snapshot, the input data is divided into chunks using a content-defined chunking
+(CDC) algorithm that incorporates a secret for randomisation. To reduce the risk of successful
+confirmation-of-file attacks, chunks are encrypted using a combination of their content's hash digest
+and a separate secret. The chunk name is derived from its hash digest and the third secret.
 
-Owners of shared keys can encrypt and decrypt chunks, and check if a specific chunk of data exists
-in the repository, as the secrets used to encrypt chunks and generate their names are shared.
+Owners of shared keys can encrypt and decrypt chunks and verify whether a specific chunk of data
+exists in the repository. This is possible because the secrets used for content-defined chunking
+(CDC), encryption/decryption, and name generation are shared.
 
 ### Unencrypted repositories
 
