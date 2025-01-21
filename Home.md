@@ -124,7 +124,7 @@ Replicat settings are
     │   └── nonce_bits: 96
     ├── kdf
     │   ├── name: scrypt
-    │   ├── n: 4
+    │   ├── n: 1048576
     │   ├── r: 8
     │   ├── p: 1
     │   └── length: 32
