@@ -5,7 +5,7 @@
 This command accepts custom settings for the new repository config and key.
 Refer to [_Settings_](https://github.com/vaultah/replicat/wiki#settings) for more information.
 
-Settings like
+For example, settings like
 
 ```
 ├── hashing
@@ -158,7 +158,7 @@ $ replicat restore -r some:repository \
 This command accepts custom settings for new [independent keys](https://github.com/vaultah/replicat/wiki#keys).
 Refer to [_Settings_](https://github.com/vaultah/replicat/wiki#settings) for more information.
 
-Settings like
+For example, settings like
 
 ```
 └── encryption
