@@ -1,4 +1,6 @@
-# `init`
+# Commands
+
+## `init`
 
 ```bash
 # Unencrypted repository 'some:repository'. The --encryption none flag disables encryption
@@ -38,7 +40,7 @@ $ replicat init -r some:repository \
 The main takeaway here is that you can disable encryption simply by setting `--encryption none`.
 Check the [_Custom settings_ section](#custom-settings) for more.
 
-# `snapshot`
+## `snapshot`
 
 ```bash
 # Unlocks the repository, uploads provided files in encrypted chunks,
@@ -54,7 +56,7 @@ $ replicat snapshot -r some:repository \
 $ replicat snapshot -r some:repository --limit-rate 512K file.log
 ```
 
-# `list-snapshots`/`ls`
+## `list-snapshots`/`ls`
 
 ```bash
 # Unlocks the repository and lists all of the snapshots
@@ -79,7 +81,7 @@ $ replicat ls -r some:repository \
     --columns name,file_count,size
 ```
 
-# `list-files`/`lf`
+## `list-files`/`lf`
 
 ```bash
 # Unlocks the repository and lists all versions of all the files
@@ -104,7 +106,7 @@ $ replicat lf -r some:repository \
     --columns snapshot_name,path,digest,atime
 ```
 
-# `restore`
+## `restore`
 
 ```bash
 # Unlocks the repository and restores the latest versions of all files to target directory,
@@ -127,7 +129,7 @@ $ replicat restore -r some:repository \
 
 ```
 
-# `add-key`
+## `add-key`
 
 ```bash
 # Creates an independent key, which will be printed to stdout
@@ -158,7 +160,7 @@ This shows a way to customize the KDF parameters for the key, arguably making th
 in your key better protected (to the point of probable overkill with values like this).
 Use the [_Custom settings_ section](#custom-settings) as reference.
 
-# `delete`
+## `delete`
 
 ```bash
 # Unlocks the repository and deletes snapshots by name (as returned by ls/list-snapshots).
@@ -175,14 +177,14 @@ $ replicat delete -r some:repository \
     --yes
 ```
 
-# `clean`
+## `clean`
 
 ```bash
 # Unlocks the repository and deletes all chunks that are not referenced by any snapshot
 $ replicat clean -r some:repository -P path/to/password/file -K path/to/key/file
 ```
 
-# `upload-objects`
+## `upload-objects`
 
 ```bash
 # Uploads local files directly to the repository without any additional processing.
@@ -207,7 +209,7 @@ $ replicat upload-objects \
     some/file some/directory
 ```
 
-# `download-objects`
+## `download-objects`
 
 ```bash
 # Downloads all objects from the repository directly to the current working directory
@@ -224,7 +226,7 @@ $ replicat download-objects -r some:repository --skip-existing different/directo
 $ replicat download-objects -r some:repository -O '^data/' -O '^snapshots/' -S -L 1Gb
 ```
 
-# `list-objects`
+## `list-objects`
 
 ```bash
 # Lists all objects currently in the repository
@@ -234,7 +236,7 @@ $ replicat list-objects -r some:repository
 $ replicat list-objects -r some:repository -O '^data/' -O '^snapshots/'
 ```
 
-# `delete-objects`
+## `delete-objects`
 
 ```bash
 # Deletes objects by their full paths as returned by list-objects
