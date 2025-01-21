@@ -57,14 +57,15 @@ The storage names for chunks and snapshots are simply the hash digests of their 
 
 ### Settings
 
-Encryption, hash, and CDC algorithms, as well as their parameters, are configured at the repository level and apply to all users of the repository. By default, Replicat uses the following cryptographic primitives and settings:
+By default, Replicat uses the following cryptographic primitives and settings:
 
  - **AES256-GCM** for encryption
  - **Scrypt** (only for password-protected keys) with `n` = 2 ^ 20, `r` = 8, `p` = 1 as the slow KDF
  - **BLAKE2b** for hashing, fast KDF, and HMAC
  - **GCLMULChunker** for CDC, producing chunks between 128K and 5.12M in size with default parameters
 
-For password-protected keys, KDF and params can vary from key to key.
+Encryption, hash, and chunking algorithms, as well as their parameters, are configured at the repository
+level and apply to all users of the repository, while MAC and KDFs are configured per-key.
 
 Replicat's default parameters and selection of cryptographic primitives should work well for
 most users but they do allow for some customisation if you know what you are doing.
@@ -81,3 +82,59 @@ Supported primitives and their parameters:
 | `sha3`               | Hash      | `bits` (512 [bits])          | SHA3 | Supported digest sizes are 224, 256, 384, and 512 bits  |
 | `gclmulchunker`      | CDC       | `min_length` (128K [bytes]), `max_length` (5.12M [bytes]) | Content-defined chunking algorithm based on carry-less multiplication (CLMUL) |
 
+The supported settings hierarchy is
+
+```
+├── hashing
+│   ├── name: <hashing adapter name>
+│   └── ... 
+├── chunking
+│   ├── name: <chunking adapter name>
+│   └── ...
+└── encryption
+    ├── cipher
+    │   ├── name: <cipher adapter name>
+    │   └── ...
+    ├── kdf
+    │   ├── name: <slow kdf adapter name>
+    │   └── ...
+    ├── shared_kdf
+    │   ├── name: <fast kdf adapter name>
+    │   └── ...
+    └── mac
+        ├── name: <mac adapter name>
+        └── ...
+```
+
+where `...` denotes parameters for the selected adapter. Using the table above, the default
+Replicat settings are
+
+```
+├── hashing
+│   ├── name: blake2b
+│   └── length: 64
+├── chunking
+│   ├── name: gclmulchunker
+│   ├── min_length: 128000
+│   └── max_length: 5120000
+└── encryption
+    ├── cipher
+    │   ├── name: aes_gcm
+    │   ├── key_bits: 256
+    │   └── nonce_bits: 96
+    ├── kdf
+    │   ├── name: scrypt
+    │   ├── n: 4
+    │   ├── r: 8
+    │   ├── p: 1
+    │   └── length: 32
+    ├── shared_kdf
+    │   ├── name: blake2b
+    │   └── length: 32
+    └── mac
+        ├── name: blake2b
+        └── length: 64
+```
+
+When using [Replicat CLI](https://github.com/vaultah/replicat/wiki/Command%E2%80%90line-interface-(CLI)),
+you can override these settings for commands that support them.
