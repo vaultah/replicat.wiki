@@ -1,5 +1,3 @@
-# Custom backends
-
 `replicat.backends` is a namespace package, making it possible to add custom backends
 without changing `replicat` source code.
 
