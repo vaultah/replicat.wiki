@@ -188,7 +188,7 @@ can be provided via CLI as
 ```
 
 Dashes in setting names are converted to underscores
-(`--encryption.cipher.nonce-bits` is equivalent to `--encryption.cipher.nonce_bits`)
+(`--encryption.cipher.nonce-bits` is equivalent to `--encryption.cipher.nonce_bits`).
 
 ```bash
 # Creates an independent key, which will be printed to stdout
