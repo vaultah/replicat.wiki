@@ -29,7 +29,7 @@ can be provided via CLI as
 ```
 
 Dashes in setting names are converted to underscores
-(`--encryption.cipher.nonce-bits` is equivalent to `--encryption.cipher.nonce_bits`)
+(`--encryption.cipher.nonce-bits` is equivalent to `--encryption.cipher.nonce_bits`).
 
 ```bash
 # Unencrypted repository 'some:repository'. The --encryption none flag disables encryption
@@ -60,9 +60,6 @@ $ replicat init -r some:repository \
     --chunking.min-length 128_000 \
     --chunking.max-length 2_048_000
 ```
-
-The main takeaway here is that you can disable encryption simply by setting `--encryption none`.
-Check the [_Custom settings_ section](#custom-settings) for more.
 
 ## `snapshot`
 
