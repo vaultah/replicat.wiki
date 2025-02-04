@@ -26,7 +26,7 @@ the new key, so that you and the owner of the new key could use deduplication fe
 meaning data uploaded by you could be reused (referenced and decrypted) by the other person.
 That other person will also be able to create new shared keys by copying secrets that were
 originally copied to their key from your key, and so on. Think of it as a web of trust of sorts.
-If this behaviour is undesirable, you can create _independent keys_.
+If this behaviour is undesirable, you can create _independent keys_ (the default).
 
 #### Snapshots
 
